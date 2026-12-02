@@ -69,7 +69,8 @@ Nothing private belongs in this file: no keys, admin links, schedule data, or pe
   from `QUAD_ICAL_URL` (a calendar's private "secret address"). Google Tasks and Reminders are NOT in such a
   feed; recreate them as events. Only the next few events are shown, soonest first, with the date always shown.
 - **Volleyball**: a team calendar feed (`QUAD_ICAL_URL_VOLLEYBALL`). Titles lose the team-name prefix; games are
-  guessed from words like "vs" and "game".
+  guessed from words like "vs" and "game". The venue line is the name from the event DESCRIPTION (first line, any
+  trailing number removed); if that is empty, a link or over 50 characters, the address from LOCATION is shown.
 - **Countdown**: built-in holidays (tick boxes) plus custom ones (name, start, optional end for a break, yearly
   repeat). Stored in `countdowns.json`; changes apply at once, no Save button.
 - **Android mirror** (`server/web/display.html`, branch `android-display` until merged): `/display?k=<key>` shows

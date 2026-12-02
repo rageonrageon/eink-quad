@@ -45,9 +45,19 @@ def _venue(loc: str) -> str:
     return parts[0]
 
 
+def _venue_name(desc: str) -> str:
+    """The venue name from a team feed's description ("Some Gym 2" -> "Some Gym"). '' when the first line
+    does not look like a name (empty, a link, or a long note), so the caller can fall back to the address."""
+    line = desc.strip().split("\n")[0].strip()
+    if not line or len(line) > 50 or "://" in line:
+        return ""
+    return re.sub(r"\s+\d+$", "", line)
+
+
 class Feed:
-    def __init__(self, env: str, days: int):
+    def __init__(self, env: str, days: int, named: bool = False):
         self.env, self.days = env, days
+        self.named = named                # the feed puts the venue's name in DESCRIPTION
         self.cache = Cached(900)
         self.count = 0
         self.name = ""
@@ -83,7 +93,8 @@ class Feed:
             else:                                   # all-day; a multi-day one already under way shows as today
                 d, t = max(s, today), ""
             occ = agenda.Occurrence("g-" + str(e.get("UID", title))[:12], d, t, title, "")
-            occ.place = _venue(str(e.get("LOCATION", "")))
+            name = _venue_name(str(e.get("DESCRIPTION", ""))) if self.named else ""
+            occ.place = name or _venue(str(e.get("LOCATION", "")))
             occ.kind = classify(title)
             out.append(occ)
         return out
@@ -117,7 +128,7 @@ class Feed:
 
 
 CALENDAR = Feed("QUAD_ICAL_URL", days=14)
-VOLLEYBALL = Feed("QUAD_ICAL_URL_VOLLEYBALL", days=60)     # games and tournaments are planned further out
+VOLLEYBALL = Feed("QUAD_ICAL_URL_VOLLEYBALL", days=60, named=True)   # games and tournaments are planned further out
 
 
 def upcoming(now: float, days: int = 14) -> list:
