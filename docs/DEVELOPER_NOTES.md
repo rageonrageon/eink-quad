@@ -68,6 +68,7 @@ Nothing private belongs in this file: no keys, admin links, schedule data, or pe
 - **Calendar**: hand-entered events (settings page, `agenda.json` on the volume, weekly repeat) plus iCal feeds
   from `QUAD_ICAL_URL` (a calendar's private "secret address"). Google Tasks and Reminders are NOT in such a
   feed; recreate them as events. Only the next few events are shown, soonest first, with the date always shown.
+  Both sources look 30 days ahead; "+N more" counts only within that window.
 - **Volleyball**: a team calendar feed (`QUAD_ICAL_URL_VOLLEYBALL`). Titles lose the team-name prefix; games are
   guessed from words like "vs" and "game". The venue line is the name from the event DESCRIPTION (first line, any
   trailing number removed); if that is empty, a link or over 50 characters, the address from LOCATION is shown.

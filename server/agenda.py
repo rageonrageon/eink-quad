@@ -90,7 +90,7 @@ def listing(path: str | None = None) -> list:
     return sorted(load(path), key=lambda e: (e["date"], e.get("time") or ""))
 
 
-def upcoming(now: float, days: int = 14, path: str | None = None) -> list:
+def upcoming(now: float, days: int = 30, path: str | None = None) -> list:
     """Occurrences from now to `days` ahead, soonest first. An event that started
     more than an hour ago today is dropped."""
     n = dt.datetime.fromtimestamp(now)

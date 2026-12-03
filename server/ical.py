@@ -127,11 +127,11 @@ class Feed:
                 "count": self.count, "name": self.name}
 
 
-CALENDAR = Feed("QUAD_ICAL_URL", days=14)
+CALENDAR = Feed("QUAD_ICAL_URL", days=30)
 VOLLEYBALL = Feed("QUAD_ICAL_URL_VOLLEYBALL", days=60, named=True)   # games and tournaments are planned further out
 
 
-def upcoming(now: float, days: int = 14) -> list:
+def upcoming(now: float) -> list:
     return CALENDAR.upcoming(now)
 
 
